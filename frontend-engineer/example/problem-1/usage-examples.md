@@ -1,6 +1,3 @@
-Perfect 👍 Here’s the **`examples/problem-1/usage-examples.md`** in one clean Markdown block:
-
-````markdown
 # Usage Examples – Problem 1: Component Library
 
 This file demonstrates example usage of the reusable components built for **Problem-1: Component Library Development**.  
@@ -19,7 +16,6 @@ import { Button } from "@/components";
 <Button variant="secondary" size="large">Secondary</Button>
 <Button variant="outline" size="small">Outline</Button>
 ```
-````
 
 ### With Icons
 
@@ -164,8 +160,3 @@ import {
 - **Card**: Borders, sizes, side layout, with actions
 
 These examples cover the most common usage scenarios and can be extended for production use.
-
-```
-
-Do you also want me to prepare a **problem-2 usage-examples.md** in the same style once you start the e-commerce dashboard?
-```

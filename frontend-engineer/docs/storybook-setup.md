@@ -1,6 +1,3 @@
-Here’s a complete **`docs/storybook-setup.md`** in one Markdown block:
-
-````markdown
 # Storybook Setup Guide
 
 This document explains how Storybook was configured for the **Component Library** project, along with addons, usage, and best practices.
@@ -14,7 +11,6 @@ Install Storybook using the official CLI:
 ```bash
 npx storybook@latest init
 ```
-````
 
 This sets up Storybook in the project with a default configuration.
 
@@ -158,7 +154,3 @@ Storybook provides:
 - A **shared UI library** reference for developers and designers.
 
 This setup ensures the component library is **documented, testable, and accessible**.
-
-```
-
-```

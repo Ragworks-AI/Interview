@@ -1,6 +1,3 @@
-Perfect 👍 Here’s a **`docs/testing-guide.md`** in one complete Markdown block:
-
-````markdown
 # Testing Guide – Component Library
 
 This document explains how the **Button, Input, Modal, and Card** components were tested to ensure correctness, accessibility, and reliability.
@@ -46,31 +43,31 @@ This document explains how the **Button, Input, Modal, and Card** components wer
 
 ### Button
 
-- ✅ Renders with correct label.
-- ✅ Calls `onClick` when clicked.
-- ✅ Disabled button does not trigger `onClick`.
-- ✅ Supports keyboard activation (Enter/Space).
+- Renders with correct label.
+- Calls `onClick` when clicked.
+- Disabled button does not trigger `onClick`.
+- Supports keyboard activation (Enter/Space).
 
 ### Input
 
-- ✅ Renders with label and placeholder.
-- ✅ Accepts and updates user input.
-- ✅ Shows error message with `aria-invalid`.
-- ✅ Accessible with `Tab` navigation.
+- Renders with label and placeholder.
+- Accepts and updates user input.
+- Shows error message with `aria-invalid`.
+- Accessible with `Tab` navigation.
 
 ### Modal
 
-- ✅ Opens when trigger button is clicked.
-- ✅ Focuses on the first interactive element when opened.
-- ✅ Traps focus inside modal.
-- ✅ Closes on `Esc` or close button.
-- ✅ Restores focus to trigger button after closing.
+- Opens when trigger button is clicked.
+- Focuses on the first interactive element when opened.
+- Traps focus inside modal.
+- Closes on `Esc` or close button.
+- Restores focus to trigger button after closing.
 
 ### Card
 
-- ✅ Renders children correctly.
-- ✅ Supports nested components (Button, Input).
-- ✅ Accessible with semantic markup.
+- Renders children correctly.
+- Supports nested components (Button, Input).
+- Accessible with semantic markup.
 
 ---
 
@@ -91,7 +88,6 @@ Run all tests:
 ```bash
 npm run test
 ```
-````
 
 Run with coverage:
 

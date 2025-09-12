@@ -1,6 +1,3 @@
-Perfect 👌 Here’s your polished **final README** with the missing sections added and fully consistent with your TOC:
-
-````markdown
 # React UI Component Library
 
 A reusable and accessible React component library built with **TypeScript**.  
@@ -35,7 +32,6 @@ npm install my-react-ui-library
 # or
 yarn add my-react-ui-library
 ```
-````
 
 ---
 
@@ -241,8 +237,6 @@ npm run build
 - CI/CD integration for automated publishing
 
 ```
-
----
 
 
 ```
