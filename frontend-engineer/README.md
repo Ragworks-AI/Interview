@@ -23,22 +23,6 @@ Includes **Button**, **Input**, **Modal**, and **Card** components with responsi
 
 ---
 
-## Installation
-
-Instructions to install the library:
-
-```bash
-npm install my-react-ui-library
-# or
-yarn add my-react-ui-library
-```
-
----
-
-## Setup
-
-After installing, import the components into your project:
-
 ```tsx
 import { Button, Input, Modal, Card } from "my-react-ui-library";
 ```
