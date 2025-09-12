@@ -1,0 +1,134 @@
+/* Base styles */
+.base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.25s ease;
+  padding: 0.625rem 1rem; /* default medium */
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  background: transparent;
+}
+
+/* Variants */
+.primary {
+  background: royalblue;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(65, 105, 225, 0.3);
+}
+.primary:hover {
+  background: #244bc5;
+  box-shadow: 0 4px 10px rgba(65, 105, 225, 0.4);
+}
+.primary:active {
+  background: #1d3b9f;
+}
+
+.secondary {
+  background: #f5f5f5;
+  color: #222;
+  border: 1px solid #ddd;
+}
+.secondary:hover {
+  background: #e6e6e6;
+}
+.secondary:active {
+  background: #d9d9d9;
+}
+
+.danger {
+  background: crimson;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(220, 20, 60, 0.3);
+}
+.danger:hover {
+  background: darkred;
+}
+.danger:active {
+  background: #7a0c18;
+}
+
+.outline {
+  border: 1px solid #aaa;
+  background: transparent;
+  color: #333;
+}
+.outline:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+.outline:active {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Disabled */
+.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Sizes */
+.small {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8rem;
+}
+.medium {
+  padding: 0.625rem 1rem;
+  font-size: 0.95rem;
+}
+.large {
+  padding: 0.875rem 1.25rem;
+  font-size: 1.1rem;
+}
+
+/* Shapes */
+.rounded {
+  border-radius: 0.5rem;
+}
+.square {
+  border-radius: 0.25rem;
+}
+.pill {
+  border-radius: 9999px;
+}
+
+/* Full Width & Height */
+.fullWidth {
+  width: 100%;
+}
+.fullHeight {
+  height: 3.5rem; /* more balanced than fixed 100px */
+}
+
+/* Spinner */
+.spinner {
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid currentColor; /* match button text color */
+  border-radius: 50%;
+  width: 1rem;
+  height: 1rem;
+  animation: spin 0.6s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Icon wrappers */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

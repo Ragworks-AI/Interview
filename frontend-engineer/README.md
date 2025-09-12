@@ -1,219 +1,248 @@
-# Frontend Engineer Assessment
+Perfect 👌 Here’s your polished **final README** with the missing sections added and fully consistent with your TOC:
 
-Technical assessment for Frontend Engineer candidates focusing on modern web development, UI/UX implementation, state management, and frontend best practices.
+````markdown
+# React UI Component Library
 
-## Overview
+A reusable and accessible React component library built with **TypeScript**.  
+Includes **Button**, **Input**, **Modal**, and **Card** components with responsive design and **Storybook** documentation.
 
-This assessment evaluates candidates on:
-- **Modern Web Development** - React, Next.js, TypeScript
-- **UI/UX Implementation** - Component design, responsive layouts, accessibility
-- **State Management** - Redux, Context API, state patterns
-- **Performance Optimization** - Bundle optimization, lazy loading, caching
-- **Testing & Quality** - Unit testing, E2E testing, code quality
+---
 
-## Assessment Structure
+## Table of Contents
 
-### Problem 1: Component Library Development
-**Difficulty**: Intermediate  
-**Time**: 2-3 hours  
-**Tech Stack**: React, TypeScript, Storybook, Styled Components
+- [Installation](#installation)
+- [Setup](#setup)
+- [Available Components](#available-components)
+  - [Button](#button)
+  - [Input](#input)
+  - [Modal](#modal)
+  - [Card](#card)
+- [Usage](#usage)
+- [Storybook](#storybook)
+- [Accessibility](#accessibility)
+- [Testing](#testing)
+- [Deployment](#deployment)
+- [Future Improvements](#future-improvements)
 
-Build a reusable component library with:
-- Button, Input, Modal, and Card components
-- TypeScript interfaces and props validation
-- Storybook documentation and examples
-- Responsive design and accessibility features
-- Unit tests with React Testing Library
+---
 
-**Evaluation Criteria**:
-- Component reusability and composition
-- TypeScript implementation and type safety
-- Accessibility compliance (ARIA, keyboard navigation)
-- Responsive design and mobile optimization
-- Testing coverage and quality
-- Documentation and examples
+## Installation
 
-### Problem 2: E-commerce Dashboard
-**Difficulty**: Advanced  
-**Time**: 3-4 hours  
-**Tech Stack**: Next.js, TypeScript, Tailwind CSS, Chart.js
+Instructions to install the library:
 
-Create a comprehensive e-commerce dashboard with:
-- Product catalog with search and filtering
-- Shopping cart and checkout flow
-- Order history and tracking
-- Analytics charts and data visualization
-- Responsive design for all devices
-
-**Evaluation Criteria**:
-- Application architecture and state management
-- User experience and interface design
-- Performance optimization and loading states
-- Data visualization and chart implementation
-- Mobile responsiveness and touch interactions
-- Error handling and user feedback
-
-### Problem 3: Performance Optimization Challenge
-**Difficulty**: Advanced  
-**Time**: 2-3 hours  
-**Tech Stack**: React, Webpack, Performance APIs, Lighthouse
-
-Optimize a slow-performing React application:
-- Bundle size reduction and code splitting
-- Lazy loading and dynamic imports
-- Image optimization and lazy loading
-- Performance monitoring and metrics
-- Lighthouse score improvement
-
-**Evaluation Criteria**:
-- Performance analysis and profiling
-- Bundle optimization techniques
-- Lazy loading implementation
-- Performance monitoring setup
-- Optimization results and metrics
-- Best practices implementation
-
-## Getting Started
-
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd frontend-engineer
-   ```
-
-2. **Choose a problem** from the list above
-
-3. **Set up your development environment**
-   ```bash
-   # Install dependencies
-   npm install
-   
-   # Start development server
-   npm run dev
-   ```
-
-4. **Read the problem statement** in the `problems/` directory
-
-5. **Implement your solution** following the requirements
-
-6. **Run tests** to validate your implementation
-   ```bash
-   npm test
-   npm run test:e2e
-   ```
-
-7. **Submit your solution** by creating a pull request
-
-## Project Structure
-
+```bash
+npm install my-react-ui-library
+# or
+yarn add my-react-ui-library
 ```
-frontend-engineer/
-├── problems/              # Problem statements and requirements
-│   ├── problem-1/        # Component Library Development
-│   ├── problem-2/        # E-commerce Dashboard
-│   └── problem-3/        # Performance Optimization
-├── starter-code/          # Starter templates and boilerplate
-├── tests/                 # Test suites and validation
-├── evaluation/            # Evaluation criteria and rubrics
-├── examples/              # Example solutions and best practices
-├── components/            # Shared component library
-└── docs/                  # Additional documentation
+````
+
+---
+
+## Setup
+
+After installing, import the components into your project:
+
+```tsx
+import { Button, Input, Modal, Card } from "my-react-ui-library";
 ```
 
-## Evaluation Process
+---
 
-Your solution will be evaluated using:
+## Available Components
 
-1. **Functionality Testing** - Feature completeness and user flows
-2. **Code Quality Analysis** - Linting, formatting, and complexity metrics
-3. **LLM Code Review** - AI-powered analysis of your implementation
-4. **Performance Testing** - Lighthouse scores and performance metrics
-5. **Accessibility Testing** - WCAG compliance and usability
-6. **Responsive Design** - Mobile and tablet compatibility
+### Button
 
-## Scoring Breakdown
+The `Button` component is a reusable and customizable button for your UI.
 
-- **Functionality** (30%) - Does the solution work correctly?
-- **Code Quality** (25%) - Clean, readable, and maintainable code
-- **UI/UX** (20%) - User experience and interface design
-- **Performance** (15%) - Speed, optimization, and efficiency
-- **Testing** (10%) - Test coverage and quality
+#### Props
 
-## Submission Guidelines
+| Prop       | Type                                                | Default     | Description                          |
+| ---------- | --------------------------------------------------- | ----------- | ------------------------------------ |
+| children   | `React.ReactNode`                                   | —           | Content inside the button            |
+| variant    | `"primary" \| "secondary" \| "danger" \| "outline"` | `"primary"` | Button style variant                 |
+| size       | `"small" \| "medium" \| "large"`                    | `"small"`   | Button size                          |
+| onClick    | `() => void`                                        | —           | Click handler                        |
+| loading    | `boolean`                                           | `false`     | Show spinner and disable interaction |
+| startIcon  | `React.ReactNode`                                   | —           | Icon displayed on the left           |
+| endIcon    | `React.ReactNode`                                   | —           | Icon displayed on the right          |
+| shape      | `"rounded" \| "square" \| "pill"`                   | `"square"`  | Button shape                         |
+| fullWidth  | `boolean`                                           | `false`     | Stretch button to container width    |
+| fullHeight | `boolean`                                           | `false`     | Stretch button height                |
 
-1. **Code Quality**
-   - Follow ESLint and Prettier rules
-   - Use TypeScript for type safety
-   - Implement proper error handling
-   - Follow React best practices
+#### Example
 
-2. **Testing**
-   - Write unit tests for components
-   - Include integration tests for user flows
-   - Achieve at least 80% test coverage
-   - Test accessibility features
+```tsx
+<Button variant="primary" size="medium" onClick={() => alert("Clicked")}>
+  Click Me
+</Button>
+```
 
-3. **Documentation**
-   - Clear README with setup instructions
-   - Component documentation with examples
-   - API integration notes if applicable
-   - Deployment and configuration notes
+---
 
-4. **Performance**
-   - Optimize bundle size
-   - Implement lazy loading
-   - Optimize images and assets
-   - Include performance benchmarks
+### Input
 
-## Best Practices
+The `Input` component is a reusable input field with support for labels, validation, and different sizes.
 
-- **Component Design** - Create reusable, composable components
-- **State Management** - Use appropriate state management patterns
-- **Performance First** - Optimize for performance from the start
-- **Accessibility** - Ensure your app is usable by everyone
-- **Testing** - Write tests as you develop features
-- **Documentation** - Keep documentation up to date
+#### Props
 
-## Required Technologies
+| Prop        | Type                                               | Default   | Description                  |
+| ----------- | -------------------------------------------------- | --------- | ---------------------------- |
+| label       | `string`                                           | —         | Optional visible label       |
+| type        | `"text" \| "password" \| "email" \| "number"`      | `"text"`  | Input type                   |
+| placeholder | `string`                                           | —         | Placeholder text             |
+| value       | `string`                                           | —         | Controlled value             |
+| onChange    | `(e: React.ChangeEvent<HTMLInputElement>) => void` | —         | Change handler               |
+| disabled    | `boolean`                                          | `false`   | Disable input                |
+| required    | `boolean`                                          | `false`   | Required field               |
+| error       | `string`                                           | —         | Error message                |
+| success     | `boolean`                                          | `false`   | Success border state         |
+| fullWidth   | `boolean`                                          | `false`   | Stretch input to full width  |
+| fullHeight  | `boolean`                                          | `false`   | Stretch input to full height |
+| size        | `"small" \| "medium" \| "large"`                   | `"small"` | Size of the input            |
 
-- **React 18+** - Modern React with hooks
-- **TypeScript** - Type safety and better development experience
-- **Next.js 13+** - App router and modern features
-- **Tailwind CSS** - Utility-first CSS framework
-- **Testing Library** - Component testing utilities
-- **Storybook** - Component development and documentation
+#### Example
 
-## Resources
+```tsx
+<Input label="Username" placeholder="Enter username" size="medium" />
+```
 
-- [React Documentation](https://react.dev/)
-- [Next.js Documentation](https://nextjs.org/docs)
-- [TypeScript Handbook](https://www.typescriptlang.org/docs/)
-- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
-- [Testing Library](https://testing-library.com/)
-- [Web Accessibility Guidelines](https://www.w3.org/WAI/WCAG21/quickref/)
+---
 
-## Performance Targets
+### Modal
 
-- **Lighthouse Score**: 90+ for all categories
-- **First Contentful Paint**: < 1.5s
-- **Largest Contentful Paint**: < 2.5s
-- **Cumulative Layout Shift**: < 0.1
-- **First Input Delay**: < 100ms
+The `Modal` component is used to display content in an overlay dialog with customizable placement and alignment.
 
-## Accessibility Requirements
+#### Props
 
-- **WCAG 2.1 AA** compliance
-- **Keyboard navigation** support
-- **Screen reader** compatibility
-- **Color contrast** requirements
-- **Focus management** and indicators
+| Prop      | Type                            | Default           | Description                         |
+| --------- | ------------------------------- | ----------------- | ----------------------------------- |
+| isOpen    | `boolean`                       | —                 | Show or hide modal                  |
+| onClose   | `() => void`                    | —                 | Function to close modal             |
+| children  | `React.ReactNode`               | —                 | Modal content                       |
+| placement | `"top" \| "middle" \| "bottom"` | `"middle"`        | Vertical placement                  |
+| align     | `"start" \| "middle" \| "end"`  | `"middle"`        | Horizontal alignment                |
+| closeIcon | `React.ReactNode`               | —                 | Optional custom close icon          |
+| title     | `string`                        | `"Dialog window"` | Accessible title for screen readers |
 
-## Support
+#### Example
 
-If you have questions or need clarification:
-1. Check the problem documentation
-2. Review the example solutions
-3. Create an issue in the repository
-4. Contact the evaluation team
+```tsx
+<Modal
+  isOpen={true}
+  onClose={() => console.log("Closed")}
+  placement="top"
+  align="middle"
+>
+  <p>This is the modal content</p>
+</Modal>
+```
 
-Good luck with your assessment! 
+---
+
+### Card
+
+The `Card` component is used to display content in a structured container, with optional border styles, sizes, and side images.
+
+#### Props
+
+| Prop      | Type                                                               | Default    | Description                 |
+| --------- | ------------------------------------------------------------------ | ---------- | --------------------------- |
+| children  | `React.ReactNode`                                                  | —          | Content inside the card     |
+| border    | `"solid" \| "dash"`                                                | —          | Border style                |
+| size      | `"extra-small" \| "small" \| "medium" \| "large" \| "extra-large"` | `"medium"` | Card width                  |
+| side      | `boolean`                                                          | `false`    | Display image on side       |
+| imageFull | `boolean`                                                          | `false`    | Full-width image background |
+
+#### Sub-components
+
+- `CardTitle`
+- `CardBody`
+- `CardActions`
+- `CardImage`
+
+#### Example
+
+```tsx
+<Card size="medium" border="solid">
+  <CardTitle>Title</CardTitle>
+  <CardBody>Body content</CardBody>
+  <CardActions>
+    <button>Cancel</button>
+    <button>Save</button>
+  </CardActions>
+</Card>
+```
+
+---
+
+## Usage
+
+Import and use components in your React app:
+
+```tsx
+import { Button, Input, Modal, Card } from "my-react-ui-library";
+```
+
+---
+
+## Storybook
+
+You can view and interact with all components in **Storybook**, with props controls, variants, and accessibility checks.
+
+#### Start Storybook
+
+```bash
+npm run storybook
+```
+
+---
+
+## Accessibility
+
+All components are built with accessibility in mind:
+
+- **Interactive elements** have ARIA labels or roles.
+- **Inputs** include `aria-label` or `label`.
+- **Modals** have `role="dialog"` and `aria-labelledby`.
+- **Buttons** support `aria-busy` and `aria-disabled` for loading/disabled states.
+
+---
+
+## Testing
+
+Run unit and integration tests with Vitest:
+
+```bash
+npm run test
+```
+
+Target: **80%+ coverage** for all components, including accessibility features.
+
+---
+
+## Deployment
+
+Build and publishing the library:
+
+#### Build the library
+
+```bash
+npm run build
+```
+
+---
+
+## Future Improvements
+
+- Add more components (Dropdown, Tooltip, Tabs)
+- Dark mode support
+- Theming system with styled tokens
+- CI/CD integration for automated publishing
+
+```
+
+---
+
+
+```

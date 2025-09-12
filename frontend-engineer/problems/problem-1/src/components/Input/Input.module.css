@@ -1,0 +1,92 @@
+/* Wrapper: label + input + error */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+/* Label */
+.label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #374151; /* neutral gray */
+}
+
+/* Base input */
+.base {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #d1d5db; /* light gray */
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  color: #111827; /* dark text */
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background-color: #fff;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Focus state */
+.base:focus {
+  border-color: #2563eb; /* blue */
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+/* Placeholder */
+.base::placeholder {
+  color: #9ca3af; /* neutral placeholder */
+  font-size: 0.9rem;
+}
+
+/* Sizes */
+.small {
+  font-size: 0.85rem;
+  padding: 0.45rem 0.65rem;
+}
+
+.medium {
+  font-size: 0.95rem;
+  padding: 0.6rem 0.8rem;
+}
+
+.large {
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+}
+
+/* States */
+.disabled {
+  background-color: #f9fafb;
+  border-color: #e5e7eb;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.errorState {
+  border-color: #dc2626;
+}
+.errorState:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+}
+
+.successState {
+  border-color: #16a34a;
+}
+.successState:focus {
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+}
+
+/* Error message */
+.error {
+  font-size: 0.8rem;
+  color: #dc2626;
+}
+
+/* Full width / height */
+.fullWidth {
+  width: 100%;
+}
+.fullHeight {
+  height: 3rem;
+}

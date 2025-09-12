@@ -1,0 +1,101 @@
+/* ---------- Overlay ---------- */
+.overlay {
+  position: fixed;
+  inset: 0; /* shorthand for top/right/bottom/left:0 */
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center; /* vertical alignment */
+  justify-content: center; /* horizontal alignment */
+  z-index: 1000;
+  padding: 1rem; /* ensures modal never touches screen edges */
+  box-sizing: border-box;
+}
+
+/* ---------- Modal box ---------- */
+.modal {
+  background: #fff;
+  border-radius: 0.75rem; /* smoother corners */
+  padding: 1.5rem;
+  width: 100%; /* responsive width */
+  max-width: 600px; /* don’t stretch too wide */
+  min-width: 280px; /* safe for mobile */
+  position: relative;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+  overflow-y: auto;
+  max-height: 90vh; /* prevent overflowing viewport */
+}
+
+/* ---------- Close button ---------- */
+.closeButton {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #333;
+}
+
+.closeButton:hover {
+  color: #000;
+}
+
+/* ---------- Placement modifiers ---------- */
+/* Vertical */
+.modal-top {
+  align-self: flex-start;
+  margin-top: 2rem;
+}
+.modal-middle {
+  align-self: center;
+}
+.modal-bottom {
+  align-self: flex-end;
+  margin-bottom: 2rem;
+}
+
+/* Horizontal */
+.modal-start {
+  margin-left: 0;
+  margin-right: auto;
+}
+.modal-middle {
+  margin-left: auto;
+  margin-right: auto;
+}
+.modal-end {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+/* ---------- Icon styles ---------- */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #e0e0e0;
+  transition: background-color 0.2s ease;
+}
+
+.icon:hover {
+  background-color: #d1d1d1;
+}
+
+/* ---------- Accessibility: visually hidden text ---------- */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

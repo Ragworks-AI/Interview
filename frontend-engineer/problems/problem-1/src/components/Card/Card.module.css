@@ -1,0 +1,100 @@
+/* Base card */
+.card {
+  background: #fff;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover effect for interactivity */
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Borders */
+.cardBorder {
+  border: 1px solid #d1d5db;
+}
+.cardDash {
+  border: 2px dashed #9ca3af;
+}
+
+/* Responsive Sizes (max-width for flexibility) */
+.card-extra-small {
+  max-width: 14rem; /* ~224px */
+}
+.card-small {
+  max-width: 18rem; /* ~288px */
+}
+.card-medium {
+  max-width: 22rem; /* ~352px */
+}
+.card-large {
+  max-width: 28rem; /* ~448px */
+}
+.card-extra-large {
+  max-width: 36rem; /* ~576px */
+}
+
+/* Title */
+.cardTitle {
+  font-weight: 600;
+  padding: 1rem;
+  font-size: 1.1rem;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+/* Body */
+.cardBody {
+  padding: 1rem;
+  font-size: 0.95rem;
+  color: #374151;
+  flex: 1;
+}
+
+/* Actions */
+.cardActions {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid #f3f4f6;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+/* Image */
+.cardImage img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Side layout */
+.cardSide {
+  flex-direction: row;
+}
+.cardSide .cardImage {
+  flex: 1 1 40%;
+}
+.cardSide .cardBody {
+  flex: 1 1 60%;
+}
+
+/* Image background style */
+.imageFull {
+  position: relative;
+  color: white;
+}
+.imageFull .cardBody {
+  position: absolute;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  width: 100%;
+  padding: 1rem;
+  border-radius: 0 0 0.75rem 0.75rem;
+}
