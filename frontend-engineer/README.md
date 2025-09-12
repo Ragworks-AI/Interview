@@ -23,10 +23,6 @@ Includes **Button**, **Input**, **Modal**, and **Card** components with responsi
 
 ---
 
-```tsx
-import { Button, Input, Modal, Card } from "my-react-ui-library";
-```
-
 ---
 
 ## Available Components
