@@ -1,4 +1,4 @@
-from prometheus_client import Counter, Histogram, Gauge, generate_latest, CONTENT_TYPE_LATEST
+from prometheus_client import Counter, Histogram, Gauge, generate_latest, CONTENT_TYPE_LATEST, CollectorRegistry, REGISTRY
 from fastapi import Response
 import time
 from typing import Dict
@@ -10,64 +10,75 @@ class MetricsCollector:
     
     def __init__(self, service_name: str):
         self.service_name = service_name
+        # Create a service-specific registry
+        self.registry = CollectorRegistry()
         
         # HTTP metrics
         self.http_requests_total = Counter(
-            'http_requests_total',
+            f'{service_name}_http_requests_total',
             'Total HTTP requests',
-            ['service', 'method', 'endpoint', 'status_code']
+            ['service', 'method', 'endpoint', 'status_code'],
+            registry=self.registry
         )
         
         self.http_request_duration = Histogram(
-            'http_request_duration_seconds',
+            f'{service_name}_http_request_duration_seconds',
             'HTTP request duration',
-            ['service', 'method', 'endpoint']
+            ['service', 'method', 'endpoint'],
+            registry=self.registry
         )
         
         # Database metrics
         self.db_connections_active = Gauge(
-            'db_connections_active',
+            f'{service_name}_db_connections_active',
             'Active database connections',
-            ['service', 'database']
+            ['service', 'database'],
+            registry=self.registry
         )
         
         self.db_query_duration = Histogram(
-            'db_query_duration_seconds',
+            f'{service_name}_db_query_duration_seconds',
             'Database query duration',
-            ['service', 'query_type']
+            ['service', 'query_type'],
+            registry=self.registry
         )
         
         # Business metrics
         self.business_events_total = Counter(
-            'business_events_total',
+            f'{service_name}_business_events_total',
             'Total business events',
-            ['service', 'event_type']
+            ['service', 'event_type'],
+            registry=self.registry
         )
         
         # Cache metrics
         self.cache_hits_total = Counter(
-            'cache_hits_total',
+            f'{service_name}_cache_hits_total',
             'Total cache hits',
-            ['service', 'cache_type']
+            ['service', 'cache_type'],
+            registry=self.registry
         )
         
         self.cache_misses_total = Counter(
-            'cache_misses_total',
+            f'{service_name}_cache_misses_total',
             'Total cache misses',
-            ['service', 'cache_type']
+            ['service', 'cache_type'],
+            registry=self.registry
         )
         
         # Message queue metrics
         self.messages_published_total = Counter(
-            'messages_published_total',
+            f'{service_name}_messages_published_total',
             'Total messages published',
-            ['service', 'event_type']
+            ['service', 'event_type'],
+            registry=self.registry
         )
         
         self.messages_consumed_total = Counter(
-            'messages_consumed_total',
+            f'{service_name}_messages_consumed_total',
             'Total messages consumed',
-            ['service', 'event_type']
+            ['service', 'event_type'],
+            registry=self.registry
         )
     
     def record_http_request(self, method: str, endpoint: str, status_code: int, duration: float):
@@ -135,12 +146,18 @@ metrics_collector: MetricsCollector = None
 def setup_metrics(service_name: str):
     """Initialize metrics collector."""
     global metrics_collector
-    metrics_collector = MetricsCollector(service_name)
+    if metrics_collector is None:
+        metrics_collector = MetricsCollector(service_name)
     return metrics_collector
 
 
 def get_metrics_response():
     """Generate Prometheus metrics response."""
+    if metrics_collector and metrics_collector.registry:
+        return Response(
+            generate_latest(metrics_collector.registry),
+            media_type=CONTENT_TYPE_LATEST
+        )
     return Response(
         generate_latest(),
         media_type=CONTENT_TYPE_LATEST

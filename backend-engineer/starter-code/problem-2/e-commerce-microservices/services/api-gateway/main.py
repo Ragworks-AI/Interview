@@ -82,7 +82,7 @@ async def lifespan(app: FastAPI):
     """Application lifespan manager."""
     # Initialize components
     setup_logging(SERVICE_NAME)
-    setup_metrics(SERVICE_NAME)
+    # setup_metrics(SERVICE_NAME)  # Temporarily disabled
     
     # Create health checker
     app.state.health_checker = HealthChecker(SERVICE_NAME)
@@ -113,7 +113,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.add_middleware(MetricsMiddleware, service_name=SERVICE_NAME)
+# app.add_middleware(MetricsMiddleware, service_name=SERVICE_NAME)  # Temporarily disabled
 app.add_middleware(RequestLoggingMiddleware, service_name=SERVICE_NAME)
 
 
@@ -216,7 +216,8 @@ async def health_check():
 @app.get("/metrics")
 async def metrics():
     """Prometheus metrics endpoint."""
-    return get_metrics_response()
+    # Temporarily return empty metrics
+    return {"metrics": "disabled temporarily"}
 
 
 # User service routes

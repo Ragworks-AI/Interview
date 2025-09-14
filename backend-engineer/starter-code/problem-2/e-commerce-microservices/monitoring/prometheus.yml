@@ -1,0 +1,41 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+scrape_configs:
+  # The job name is added as a label `job=<job_name>` to any timeseries scraped from this config.
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # API Gateway metrics
+  - job_name: "api-gateway"
+    static_configs:
+      - targets: ["api-gateway:8000"]
+    metrics_path: '/metrics'
+    scrape_interval: 15s
+
+  # User Service metrics
+  - job_name: "user-service"
+    static_configs:
+      - targets: ["user-service:8001"]
+    metrics_path: '/metrics'
+    scrape_interval: 15s
+
+  # Product Service metrics
+  - job_name: "product-service"
+    static_configs:
+      - targets: ["product-service:8002"]
+    metrics_path: '/metrics'
+    scrape_interval: 15s
+
+  # Order Service metrics
+  - job_name: "order-service"
+    static_configs:
+      - targets: ["order-service:8003"]
+    metrics_path: '/metrics'
+    scrape_interval: 15s

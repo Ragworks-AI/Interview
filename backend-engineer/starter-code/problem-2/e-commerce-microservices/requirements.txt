@@ -20,3 +20,4 @@ prometheus-client==0.17.1
 aioredis==2.0.1
 python-dotenv==1.0.0
 psycopg2-binary==2.9.7
+email-validator==2.1.0
