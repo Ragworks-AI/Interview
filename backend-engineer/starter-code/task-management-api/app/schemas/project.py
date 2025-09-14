@@ -32,8 +32,7 @@ class ProjectInDB(ProjectBase):
     created_at: datetime
     updated_at: datetime
 
-    class Config:
-        from_attributes = True
+    model_config = {"from_attributes": True}
 
 
 class Project(ProjectBase):
@@ -43,16 +42,14 @@ class Project(ProjectBase):
     created_at: datetime
     updated_at: datetime
 
-    class Config:
-        from_attributes = True
+    model_config = {"from_attributes": True}
 
 
 class ProjectWithTasks(Project):
     """Project with tasks response schema."""
     tasks: List['Task'] = Field(default_factory=list, description="Project tasks")
 
-    class Config:
-        from_attributes = True
+    model_config = {"from_attributes": True}
 
 
 # Import Task here to avoid circular imports

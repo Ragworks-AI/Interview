@@ -47,8 +47,7 @@ class TaskInDB(TaskBase):
     created_at: datetime
     updated_at: datetime
 
-    class Config:
-        from_attributes = True
+    model_config = {"from_attributes": True}
 
 
 class Task(TaskBase):
@@ -60,16 +59,14 @@ class Task(TaskBase):
     updated_at: datetime
     is_overdue: bool
 
-    class Config:
-        from_attributes = True
+    model_config = {"from_attributes": True}
 
 
 class TaskWithProject(Task):
     """Task with project information response schema."""
     project: Optional['Project'] = Field(None, description="Associated project")
 
-    class Config:
-        from_attributes = True
+    model_config = {"from_attributes": True}
 
 
 # Import Project here to avoid circular imports

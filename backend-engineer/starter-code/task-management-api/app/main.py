@@ -1,6 +1,7 @@
 """
 Main FastAPI application.
 """
+import time
 import structlog
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, status
@@ -189,7 +190,6 @@ async def log_requests(request: Request, call_next):
 
 if __name__ == "__main__":
     import uvicorn
-    import time
     
     uvicorn.run(
         "app.main:app",

@@ -209,14 +209,14 @@ async def delete_project(
     await db.commit()
 
 
-@router.get("/{project_id}/tasks", response_model=List['Task'])
+@router.get("/{project_id}/tasks")
 async def get_project_tasks(
     project_id: UUID,
     skip: int = Query(0, ge=0),
     limit: int = Query(settings.DEFAULT_PAGE_SIZE, ge=1, le=settings.MAX_PAGE_SIZE),
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
-) -> List['Task']:
+):
     """
     Get tasks for a specific project.
     
