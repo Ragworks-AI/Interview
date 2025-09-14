@@ -1,0 +1,30 @@
+{
+  "baseline_products_search": {
+    "total_requests": 20,
+    "successful": 20,
+    "success_rate": 100.0,
+    "mean_ms": 1253.1941771507263,
+    "median_ms": 1253.9814710617065,
+    "min_ms": 521.8431949615479,
+    "max_ms": 2263.781785964966,
+    "p95_ms": 2263.781785964966,
+    "mean_size_bytes": 34598
+  },
+  "baseline_user_orders": {
+    "error": "All requests failed"
+  },
+  "optimized_products_search": {
+    "total_requests": 20,
+    "successful": 20,
+    "success_rate": 100.0,
+    "mean_ms": 65.1645302772522,
+    "median_ms": 6.127119064331055,
+    "min_ms": 4.703998565673828,
+    "max_ms": 291.89181327819824,
+    "p95_ms": 291.89181327819824,
+    "mean_size_bytes": 3932
+  },
+  "optimized_user_orders": {
+    "error": "All requests failed"
+  }
+}

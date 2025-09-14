@@ -1,0 +1,87 @@
+{
+  "timestamp": "2025-09-14T23:40:07.351487",
+  "baseline_endpoints": 7,
+  "optimized_endpoints": 5,
+  "endpoint_comparisons": [
+    {
+      "endpoint": "products/search",
+      "baseline": {
+        "mean_ms": 69.76375579833984,
+        "p95_ms": 103.07486057281496
+      },
+      "optimized": {
+        "mean_ms": 65.13100862503052,
+        "p95_ms": 282.3611378669739
+      },
+      "improvement": {
+        "mean_speedup": "1.1x",
+        "mean_reduction": "6.6%",
+        "p95_speedup": "0.4x"
+      }
+    },
+    {
+      "endpoint": "products/search",
+      "baseline": {
+        "mean_ms": 69.76375579833984,
+        "p95_ms": 103.07486057281496
+      },
+      "optimized": {
+        "mean_ms": 23.968029022216797,
+        "p95_ms": 75.87655782699585
+      },
+      "improvement": {
+        "mean_speedup": "2.9x",
+        "mean_reduction": "65.6%",
+        "p95_speedup": "1.4x"
+      }
+    },
+    {
+      "endpoint": "products/1/analytics",
+      "baseline": {
+        "mean_ms": 17.30029582977295,
+        "p95_ms": 56.12170696258545
+      },
+      "optimized": {
+        "mean_ms": 10.57136058807373,
+        "p95_ms": 11.372709274291992
+      },
+      "improvement": {
+        "mean_speedup": "1.6x",
+        "mean_reduction": "38.9%",
+        "p95_speedup": "4.9x"
+      }
+    },
+    {
+      "endpoint": "orders/user/1",
+      "baseline": {
+        "mean_ms": 11.875629425048828,
+        "p95_ms": 56.137752532958984
+      },
+      "optimized": {
+        "mean_ms": 12.498509883880615,
+        "p95_ms": 18.379878997802734
+      },
+      "improvement": {
+        "mean_speedup": "1.0x",
+        "mean_reduction": "-5.2%",
+        "p95_speedup": "3.1x"
+      }
+    },
+    {
+      "endpoint": "dashboard/summary",
+      "baseline": {
+        "mean_ms": 523.5954761505127,
+        "p95_ms": 730.905818939209
+      },
+      "optimized": {
+        "mean_ms": 15.886497497558594,
+        "p95_ms": 18.499326705932617
+      },
+      "improvement": {
+        "mean_speedup": "33.0x",
+        "mean_reduction": "97.0%",
+        "p95_speedup": "39.5x"
+      }
+    }
+  ]
+}

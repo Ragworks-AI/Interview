@@ -1,0 +1,157 @@
+{
+  "benchmark_info": {
+    "timestamp": "2025-09-14T23:40:07.350637",
+    "base_url": "http://localhost:8000",
+    "configuration": {
+      "requests_per_endpoint": 20,
+      "concurrent_workers": 5
+    }
+  },
+  "results": [
+    {
+      "endpoint": "/api/v1/optimized/products/search",
+      "url": "http://localhost:8000/api/v1/optimized/products/search?query=laptop&sort_by=price&limit=20",
+      "timestamp": "2025-09-14T23:40:07.156610",
+      "configuration": {
+        "num_requests": 20,
+        "num_workers": 5
+      },
+      "results": {
+        "success_rate": 100.0,
+        "total_requests": 20,
+        "successful_requests": 20,
+        "failed_requests": 0,
+        "performance": {
+          "min_ms": 2.391815185546875,
+          "max_ms": 307.51800537109375,
+          "mean_ms": 65.13100862503052,
+          "median_ms": 3.4265518188476562,
+          "p95_ms": 282.3611378669739,
+          "p99_ms": 302.4866318702697,
+          "std_dev_ms": 111.9153744145955
+        },
+        "response_size": {
+          "min_bytes": 244,
+          "max_bytes": 244,
+          "mean_bytes": 244
+        }
+      }
+    },
+    {
+      "endpoint": "/api/v1/optimized/products/search",
+      "url": "http://localhost:8000/api/v1/optimized/products/search?brand=Apple&category=Electronics&limit=20",
+      "timestamp": "2025-09-14T23:40:07.254190",
+      "configuration": {
+        "num_requests": 20,
+        "num_workers": 5
+      },
+      "results": {
+        "success_rate": 100.0,
+        "total_requests": 20,
+        "successful_requests": 20,
+        "failed_requests": 0,
+        "performance": {
+          "min_ms": 5.155086517333984,
+          "max_ms": 76.02310180664062,
+          "mean_ms": 23.968029022216797,
+          "median_ms": 7.039546966552734,
+          "p95_ms": 75.87655782699585,
+          "p99_ms": 75.99379301071167,
+          "std_dev_ms": 30.337263576618714
+        },
+        "response_size": {
+          "min_bytes": 2312,
+          "max_bytes": 2312,
+          "mean_bytes": 2312
+        }
+      }
+    },
+    {
+      "endpoint": "/api/v1/optimized/products/1/analytics",
+      "url": "http://localhost:8000/api/v1/optimized/products/1/analytics?days=30",
+      "timestamp": "2025-09-14T23:40:07.276823",
+      "configuration": {
+        "num_requests": 10,
+        "num_workers": 5
+      },
+      "results": {
+        "success_rate": 100.0,
+        "total_requests": 10,
+        "successful_requests": 10,
+        "failed_requests": 0,
+        "performance": {
+          "min_ms": 9.798049926757812,
+          "max_ms": 11.577844619750977,
+          "mean_ms": 10.57136058807373,
+          "median_ms": 10.28597354888916,
+          "p95_ms": 11.372709274291992,
+          "p99_ms": 11.53681755065918,
+          "std_dev_ms": 0.5920847655801389
+        },
+        "response_size": {
+          "min_bytes": 30,
+          "max_bytes": 30,
+          "mean_bytes": 30
+        }
+      }
+    },
+    {
+      "endpoint": "/api/v1/optimized/orders/user/1",
+      "url": "http://localhost:8000/api/v1/optimized/orders/user/1?limit=10",
+      "timestamp": "2025-09-14T23:40:07.330648",
+      "configuration": {
+        "num_requests": 20,
+        "num_workers": 5
+      },
+      "results": {
+        "success_rate": 100.0,
+        "total_requests": 20,
+        "successful_requests": 20,
+        "failed_requests": 0,
+        "performance": {
+          "min_ms": 8.867025375366211,
+          "max_ms": 18.66436004638672,
+          "mean_ms": 12.498509883880615,
+          "median_ms": 11.270999908447266,
+          "p95_ms": 18.379878997802734,
+          "p99_ms": 18.607463836669922,
+          "std_dev_ms": 3.249674529198844
+        },
+        "response_size": {
+          "min_bytes": 21,
+          "max_bytes": 21,
+          "mean_bytes": 21
+        }
+      }
+    },
+    {
+      "endpoint": "/api/v1/optimized/dashboard/summary",
+      "url": "http://localhost:8000/api/v1/optimized/dashboard/summary?days=7",
+      "timestamp": "2025-09-14T23:40:07.350596",
+      "configuration": {
+        "num_requests": 5,
+        "num_workers": 5
+      },
+      "results": {
+        "success_rate": 100.0,
+        "total_requests": 5,
+        "successful_requests": 5,
+        "failed_requests": 0,
+        "performance": {
+          "min_ms": 12.398719787597656,
+          "max_ms": 18.5239315032959,
+          "mean_ms": 15.886497497558594,
+          "median_ms": 15.787124633789062,
+          "p95_ms": 18.499326705932617,
+          "p99_ms": 18.519010543823242,
+          "std_dev_ms": 2.6410722156635353
+        },
+        "response_size": {
+          "min_bytes": 21,
+          "max_bytes": 21,
+          "mean_bytes": 21
+        }
+      }
+    }
+  ]
+}
